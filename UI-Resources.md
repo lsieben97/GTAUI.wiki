@@ -1,0 +1,7 @@
+UI resources are text files embedded in an assembly (`.dll`) or loaded from disk.  
+To get the contents of a UI resource you can call `UIController.GetUIResource()` this will first search the embedded resources known to th e `UIController` to see if it can find a resource with the given name. If no resource is found, the given name will be treated like a path to a file on disk. If the path is invalid or the file could not be read, the method gives up and `null` is returned. in all other cases a string containing the entire contents of the embedded resource or file on disk is returned.
+
+## Embedding a resource in an assembly
+1. add the file you want to embed to your project and set it's build action property to Embedded Resource.
+2. When creating a `UIController` instance, either create the `UIController` via the `UiController.Connect()` method or call `UIController.RegisterAssemblyResources()` with the assembly that you register the resources in. (usually this would be `Assembly.GetExecutingAssembly()`)
+3. Call `UIController.GetUIResource()` with the namespaced name of the file. See [this article](https://learn.microsoft.com/en-us/previous-versions/dotnet/articles/ms950960(v=msdn.10)?redirectedfrom=MSDN) for more information about the correct name to use.
